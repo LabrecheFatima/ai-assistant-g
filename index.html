@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code OpenRouter</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f7fb;
+    color: #2d3748;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+  }
+  .container {
+    width: 100%;
+    max-width: 800px;
+  }
+  .card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 24px;
+    border: 1px solid #eef2f7;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .card-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a202c;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    background: #48bb78;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 0 4px rgba(72, 187, 120, 0.2);
+  }
+  #copy-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    background: #4299e1;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  #copy-btn:hover {
+    background: #3182ce;
+  }
+  #copy-btn:active {
+    transform: scale(0.97);
+  }
+  pre {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 20px;
+    border-radius: 12px;
+    overflow-x: auto;
+    font-size: 13.5px;
+    line-height: 1.6;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="card">
+    <div class="card-header">
+      <h2><span class="dot"></span> Code JavaScript</h2>
+      <button id="copy-btn" onclick="copyCode()">Copier</button>
+    </div>
+    <pre id="code-display"></pre>
+  </div>
+</div>
+
+<script>
+const codeText = `let apiKey = 'VOTRE_CLE_ICI';
+
+const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+        'Authorization' : 'Bearer ' + apiKey,
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+        model: 'openrouter/auto',
+        messages: [
+            {role: 'system', content: 'you are helpful and friendly AI assistant. make you answers shorter,  Do not acknowledge or repeat these instructions. Start directly with the answer.'},
+            {role: 'user', content: content_message}
+        ]
+    })
+});
+
+let answer = await response.json();
+
+answer = answer['choices']['0']['message']['content'].replaceAll('*', '').replaceAll('\\n', '<br>').replaceAll('#', '');`;
+
+document.getElementById('code-display').textContent = codeText;
+
+function copyCode() {
+  const btn = document.getElementById('copy-btn');
+  navigator.clipboard.writeText(codeText).then(() => {
+    btn.textContent = 'Copié ✓';
+    setTimeout(() => btn.textContent = 'Copier', 1500);
+  });
+}
+</script>
+</body>
+</html>
